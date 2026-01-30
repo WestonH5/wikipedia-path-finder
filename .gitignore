@@ -1,1 +1,4 @@
 __pycache__/
+wiki_cache.db
+wiki_cache.db-shm
+wiki_cache.db-wal
