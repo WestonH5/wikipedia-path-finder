@@ -1,7 +1,10 @@
 from flask import Flask, request, jsonify, send_from_directory
 from search import find_path as search_find_path
+import db
 
 app = Flask(__name__, static_folder="static")
+
+db.init_db()
 
 
 @app.route("/")

@@ -1,5 +1,5 @@
 import time
-from wiki_api import get_outgoing_links, get_backlinks, article_exists
+from wiki_api import get_outgoing_links_cached, get_backlinks_cached, article_exists
 
 
 MAX_DEPTH = 3
@@ -41,7 +41,7 @@ def find_path(start, end):
                     "reason": "Search timeout",
                     "explored_nodes": explored_nodes,
                 }
-            links = get_outgoing_links(node)
+            links = get_outgoing_links_cached(node)
             explored_nodes += 1
             for link in links:
                 if link not in forward_parents:
@@ -60,7 +60,7 @@ def find_path(start, end):
                     "reason": "Search timeout",
                     "explored_nodes": explored_nodes,
                 }
-            links = get_backlinks(node)
+            links = get_backlinks_cached(node)
             explored_nodes += 1
             for link in links:
                 if link not in backward_parents:

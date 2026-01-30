@@ -1,5 +1,10 @@
 import requests
 import time
+import logging
+
+import db
+
+log = logging.getLogger(__name__)
 
 API_URL = "https://en.wikipedia.org/w/api.php"
 NAMESPACE_PREFIXES = (
@@ -84,6 +89,40 @@ def get_backlinks(title):
             break
 
     return list(links)
+
+
+def get_outgoing_links_cached(title):
+    try:
+        if db.is_outgoing_fetched(title):
+            return db.get_cached_outgoing(title)
+    except Exception:
+        log.warning("Cache read failed for outgoing links: %s", title)
+
+    links = get_outgoing_links(title)
+
+    try:
+        db.store_outgoing(title, links)
+    except Exception:
+        log.warning("Cache write failed for outgoing links: %s", title)
+
+    return links
+
+
+def get_backlinks_cached(title):
+    try:
+        if db.is_incoming_fetched(title):
+            return db.get_cached_incoming(title)
+    except Exception:
+        log.warning("Cache read failed for backlinks: %s", title)
+
+    links = get_backlinks(title)
+
+    try:
+        db.store_incoming(title, links)
+    except Exception:
+        log.warning("Cache write failed for backlinks: %s", title)
+
+    return links
 
 
 def article_exists(title):
