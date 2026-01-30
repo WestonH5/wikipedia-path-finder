@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify, send_from_directory
+from search import find_path as search_find_path
 
 app = Flask(__name__, static_folder="static")
 
@@ -14,12 +15,13 @@ def find_path():
     if not data or "start" not in data or "end" not in data:
         return jsonify({"error": "Missing 'start' and/or 'end' fields"}), 400
 
-    # Stub response for Phase 1
-    return jsonify({
-        "success": True,
-        "path": [data["start"], data["end"]],
-        "explored_nodes": 0
-    })
+    try:
+        result = search_find_path(data["start"], data["end"])
+        return jsonify(result)
+    except RuntimeError:
+        return jsonify({"success": False, "reason": "API error"})
+    except Exception:
+        return jsonify({"success": False, "reason": "API error"})
 
 
 if __name__ == "__main__":
