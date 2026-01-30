@@ -3,7 +3,7 @@ from wiki_api import get_outgoing_links_cached, get_backlinks_cached, article_ex
 
 
 MAX_DEPTH = 3
-TIMEOUT_SECONDS = 60
+TIMEOUT_SECONDS = 300
 
 
 def find_path(start, end):
